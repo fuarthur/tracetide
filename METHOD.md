@@ -27,7 +27,7 @@ The five example requests have one known fork and join. Everything after the joi
 - **Elapsed time** is the duration of the root. Nested client and server bars measure overlapping parts of the same call.
 - **Own time** subtracts the union of a span's direct child intervals. Subtracting each child separately would count the shared interval twice.
 - **Overlap** is the shared length of the two lookup intervals. It starts at the later start and ends at the earlier end.
-- **Blocking time** assigns the parallel part to the branch that finishes last. Any dispatch time before that branch starts stays with the gateway. Within the selected branch, each nested step receives its own time. The earlier branch receives zero blocking time. Thus all blocking times add up to elapsed time. If two branches finish in the same microsecond, the analyzer assigns that interval to inventory for a reproducible accounting choice.
+- **Blocking time** assigns the parallel part to the branch that finishes last. Any dispatch time before that branch starts stays with the gateway. Within the selected branch, each nested step receives its own time. The earlier branch receives zero blocking time. Thus all blocking times add up to elapsed time. If two branches finish in the same microsecond, the analyzer assigns that interval to the catalog for a reproducible accounting choice.
 - **Error count** counts error spans. One failed HTTP exchange may mark several nested spans as errors even if the gateway eventually succeeds.
 
 The longest single operation and the last branch to finish can differ. The analyzer handles only this fork and join. It does not infer arbitrary dependencies from span parents.

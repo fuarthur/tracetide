@@ -89,3 +89,12 @@ test('comparisons are signed and relative to the requested reference', () => {
   assert.equal(difference.percent, 100 * difference.delta / retry.duration)
   assert.equal(difference.inventory, -compare(retry, short).inventory)
 })
+
+test('equal finish times assign the blocking interval to the catalog once', () => {
+  const tied = structuredClone(fork)
+  tied.spans[1].duration = 65
+  const result = analyze(tied)
+  assert.deepEqual(result.path, ['gateway', 'catalog', 'confirm'])
+  assert.equal(result.rows.find(row => row.role === 'inventory').blocking, 0)
+  assert.equal(result.rows.reduce((sum, row) => sum + row.blocking, 0), result.elapsed)
+})
