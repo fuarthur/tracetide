@@ -8,6 +8,13 @@ Choose **Slow hold**, open **Retry wait**, then answer the question next to the 
 
 The demo replays five recorded requests. Each came from three Go HTTP services running on one machine. They use OpenTelemetry to record nested work, propagate the trace across HTTP calls and capture injected delays and errors. The site runs in your browser without a collector, an account or a live backend. No books are reserved.
 
+<details>
+<summary>Preview the demo</summary>
+
+![A request timeline shows an inventory retry running in parallel with a catalog lookup.](docs/preview.png)
+
+</details>
+
 ## Explore the measurements
 
 - [Recordings](recordings/traces.json) contain 57 spans across the five requests. Download any one as JSON in the lab.
@@ -56,3 +63,7 @@ If you already have Chromium, skip its installation and set `CHROMIUM_PATH` to t
 I used AI assistance to build this educational project. Its retry timings are deliberately controlled. The results describe only this local fixture.
 
 [Figtree](web/fonts/OFL.txt) is bundled locally under the SIL Open Font License.
+
+## Publish the demo
+
+Run the **Publish TraceTide demo** workflow on a tested `main` commit. The build publishes only the static files in `dist/` and the link preview image. A push runs the checks without replacing the live site.
