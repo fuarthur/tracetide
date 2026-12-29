@@ -1,0 +1,19 @@
+{
+  "name": "tracetide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:browser": "npm run build && node --test test/browser.mjs",
+    "record": "node scripts/capture.mjs --save",
+    "measure": "node scripts/capture.mjs --measure"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}
